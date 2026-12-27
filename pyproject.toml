@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cooldown-proof"
+version = "0.1.0"
+description = "Release-age cooldown conformance harness for package managers"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11,<4"
+authors = [{ name = "Moy Yuan" }]
+keywords = ["supply-chain", "package-managers", "npm", "pnpm", "yarn", "bun", "uv", "pip"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/openbenchwork/cooldown-proof"
+Issues = "https://github.com/openbenchwork/cooldown-proof/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+cooldown-proof = "cooldown_proof.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "docker: test requires Docker and a package-manager image",
+    "historical: test reproduces a historical package-manager bug",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

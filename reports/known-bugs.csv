@@ -1,0 +1,16 @@
+case_id,manager,manager_version,title,dimension,status,classification,matched,expected,actual,detail,returncode,duration_s,timestamp,doc_url,note,historical,command,stdout_excerpt,stderr_excerpt
+known-bun-1.3.14-bunx-flag,bun,1.3.14,Bun 1.3.14 bunx ignores --minimum-release-age (oven-sh/bun#30748),known-bug,known_bug,known_bug,False,"{""forbidden_stdout"": [""1.1.0""], ""forbidden_versions"": {}, ""forbidden_wheels"": [], ""stdout"": [], ""success"": false, ""versions"": {}, ""wheels"": []}","{""returncode"": 0, ""stderr_excerpt"": ""Resolving dependencies\nResolved, downloaded and extracted [4]\nSaved lockfile"", ""stdout_excerpt"": ""1.1.0"", ""success"": true, ""versions"": {}, ""wheels"": []}","expected failure, got rc=0",0,0.606052930932492,2026-12-27T04:42:57.782404+00:00,https://github.com/oven-sh/bun/issues/30748,Historical known-bug reproduction using oven/bun:1.3.14; flag accepted but ignored.,True,"docker run --rm --network host --cpus 2 --memory 2g --user 1000:1000 --tmpfs /tmp:rw,exec,size=512m,mode=1777 -v /tmp/opencode/cooldown-proof-known-bun-1.3.14-bunx-flag-_xen50_7:/work -w /work -e HOME=/tmp/home -e NO_COLOR=1 -e BUN_INSTALL_CACHE_DIR=/tmp/bun-cache -e BUN_CONFIG_REGISTRY=http://127.0.0.1:36381 oven/bun:1.3.14 bunx --minimum-release-age=3155760000 demo@latest","1.1.0
+","Resolving dependencies
+Resolved, downloaded and extracted [4]
+Saved lockfile
+"
+known-pnpm-10.17.0-workspace,pnpm,10.17.0,pnpm 10.17.0 ignores minimumReleaseAge with shared-workspace-lockfile=false (pnpm/pnpm#10008),known-bug,known_bug,known_bug,False,"{""forbidden_stdout"": [], ""forbidden_versions"": {}, ""forbidden_wheels"": [], ""stdout"": [], ""success"": true, ""versions"": {""demo"": ""1.1.0""}, ""wheels"": []}","{""returncode"": 0, ""stderr_excerpt"": """", ""stdout_excerpt"": ""Progress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +1\n+\nProgress: resolved 1, reused 0, downloaded 1, added 1, done\n\ndependencies:\n+ demo 1.2.0\n\nDone in 307ms using pnpm v10.17.0"", ""success"": true, ""versions"": {""demo"": [""1.2.0""]}, ""wheels"": []}","expected demo==1.1.0, found ['1.2.0']",0,0.8155900749843568,2026-12-27T04:42:58.388855+00:00,https://github.com/pnpm/pnpm/issues/10008,Historical known-bug reproduction using cooldown-proof-node-pnpm10:dev (pnpm 10.17.0).,True,"docker run --rm --network host --cpus 2 --memory 2g --user 1000:1000 --tmpfs /tmp:rw,exec,size=512m,mode=1777 -v /tmp/opencode/cooldown-proof-known-pnpm-10.17.0-workspace-7_tx37os/packages/app:/work -w /work -e HOME=/tmp/home -e NO_COLOR=1 cooldown-proof-node-pnpm10:dev pnpm install --ignore-scripts","Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1
++
+Progress: resolved 1, reused 0, downloaded 1, added 1, done
+
+dependencies:
++ demo 1.2.0
+
+Done in 307ms using pnpm v10.17.0
+",

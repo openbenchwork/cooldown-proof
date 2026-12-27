@@ -1,0 +1,219 @@
+{
+  "generated_at": "2026-12-27T04:42:59.210495+00:00",
+  "run": {
+    "id": 1,
+    "started_at": "2026-12-27T04:42:57.782088+00:00",
+    "finished_at": "2026-12-27T04:42:59.207977+00:00",
+    "status": "completed",
+    "metadata": {
+      "case_ids": [
+        "known-bun-1.3.14-bunx-flag",
+        "known-pnpm-10.17.0-workspace"
+      ],
+      "docker_images": {
+        "bun": "oven/bun:1.5.0",
+        "bun_repro": "oven/bun:1.3.14",
+        "node": "cooldown-proof-node:dev",
+        "pnpm10": "cooldown-proof-node-pnpm10:dev",
+        "python": "cooldown-proof-python:dev"
+      },
+      "include_known_bugs": true,
+      "versions": {
+        "bun": "1.5.0",
+        "npm": "12.2.3",
+        "pip": "26.3.1",
+        "pnpm": "12.31.0",
+        "uv": "0.14.0",
+        "yarn": "4.19.0"
+      }
+    }
+  },
+  "summary": {
+    "total": 2,
+    "by_status": {
+      "known_bug": 2
+    },
+    "by_classification": {
+      "known_bug": 2
+    },
+    "by_manager": {
+      "bun": {
+        "total": 1,
+        "by_status": {
+          "known_bug": 1
+        },
+        "by_classification": {
+          "known_bug": 1
+        },
+        "versions": [
+          "1.3.14"
+        ]
+      },
+      "pnpm": {
+        "total": 1,
+        "by_status": {
+          "known_bug": 1
+        },
+        "by_classification": {
+          "known_bug": 1
+        },
+        "versions": [
+          "10.17.0"
+        ]
+      }
+    },
+    "by_dimension": {
+      "known-bug": 2
+    }
+  },
+  "results": [
+    {
+      "case_id": "known-bun-1.3.14-bunx-flag",
+      "manager": "bun",
+      "manager_version": "1.3.14",
+      "title": "Bun 1.3.14 bunx ignores --minimum-release-age (oven-sh/bun#30748)",
+      "dimension": "known-bug",
+      "status": "known_bug",
+      "classification": "known_bug",
+      "matched": false,
+      "expected": {
+        "forbidden_stdout": [
+          "1.1.0"
+        ],
+        "forbidden_versions": {},
+        "forbidden_wheels": [],
+        "stdout": [],
+        "success": false,
+        "versions": {},
+        "wheels": []
+      },
+      "actual": {
+        "returncode": 0,
+        "stderr_excerpt": "Resolving dependencies\nResolved, downloaded and extracted [4]\nSaved lockfile",
+        "stdout_excerpt": "1.1.0",
+        "success": true,
+        "versions": {},
+        "wheels": []
+      },
+      "detail": "expected failure, got rc=0",
+      "returncode": 0,
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "host",
+        "--cpus",
+        "2",
+        "--memory",
+        "2g",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,exec,size=512m,mode=1777",
+        "-v",
+        "/tmp/opencode/cooldown-proof-known-bun-1.3.14-bunx-flag-_xen50_7:/work",
+        "-w",
+        "/work",
+        "-e",
+        "HOME=/tmp/home",
+        "-e",
+        "NO_COLOR=1",
+        "-e",
+        "BUN_INSTALL_CACHE_DIR=/tmp/bun-cache",
+        "-e",
+        "BUN_CONFIG_REGISTRY=http://127.0.0.1:36381",
+        "oven/bun:1.3.14",
+        "bunx",
+        "--minimum-release-age=3155760000",
+        "demo@latest"
+      ],
+      "stdout": "1.1.0\n",
+      "stderr": "Resolving dependencies\nResolved, downloaded and extracted [4]\nSaved lockfile\n",
+      "installed": {},
+      "wheels": [],
+      "duration_s": 0.606052930932492,
+      "timestamp": "2026-12-27T04:42:57.782404+00:00",
+      "error": null,
+      "doc_url": "https://github.com/oven-sh/bun/issues/30748",
+      "note": "Historical known-bug reproduction using oven/bun:1.3.14; flag accepted but ignored.",
+      "historical": true
+    },
+    {
+      "case_id": "known-pnpm-10.17.0-workspace",
+      "manager": "pnpm",
+      "manager_version": "10.17.0",
+      "title": "pnpm 10.17.0 ignores minimumReleaseAge with shared-workspace-lockfile=false (pnpm/pnpm#10008)",
+      "dimension": "known-bug",
+      "status": "known_bug",
+      "classification": "known_bug",
+      "matched": false,
+      "expected": {
+        "forbidden_stdout": [],
+        "forbidden_versions": {},
+        "forbidden_wheels": [],
+        "stdout": [],
+        "success": true,
+        "versions": {
+          "demo": "1.1.0"
+        },
+        "wheels": []
+      },
+      "actual": {
+        "returncode": 0,
+        "stderr_excerpt": "",
+        "stdout_excerpt": "Progress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +1\n+\nProgress: resolved 1, reused 0, downloaded 1, added 1, done\n\ndependencies:\n+ demo 1.2.0\n\nDone in 307ms using pnpm v10.17.0",
+        "success": true,
+        "versions": {
+          "demo": [
+            "1.2.0"
+          ]
+        },
+        "wheels": []
+      },
+      "detail": "expected demo==1.1.0, found ['1.2.0']",
+      "returncode": 0,
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "host",
+        "--cpus",
+        "2",
+        "--memory",
+        "2g",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,exec,size=512m,mode=1777",
+        "-v",
+        "/tmp/opencode/cooldown-proof-known-pnpm-10.17.0-workspace-7_tx37os/packages/app:/work",
+        "-w",
+        "/work",
+        "-e",
+        "HOME=/tmp/home",
+        "-e",
+        "NO_COLOR=1",
+        "cooldown-proof-node-pnpm10:dev",
+        "pnpm",
+        "install",
+        "--ignore-scripts"
+      ],
+      "stdout": "Progress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +1\n+\nProgress: resolved 1, reused 0, downloaded 1, added 1, done\n\ndependencies:\n+ demo 1.2.0\n\nDone in 307ms using pnpm v10.17.0\n",
+      "stderr": "",
+      "installed": {
+        "demo": [
+          "1.2.0"
+        ]
+      },
+      "wheels": [],
+      "duration_s": 0.8155900749843568,
+      "timestamp": "2026-12-27T04:42:58.388855+00:00",
+      "error": null,
+      "doc_url": "https://github.com/pnpm/pnpm/issues/10008",
+      "note": "Historical known-bug reproduction using cooldown-proof-node-pnpm10:dev (pnpm 10.17.0).",
+      "historical": true
+    }
+  ]
+}
