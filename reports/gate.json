@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "project": "cooldown-proof",
+  "gate_protocol": "retro-local-gate-v1",
+  "excluded_external_clauses": [
+    "maintainer confirmation",
+    "upstream adoption"
+  ],
+  "evidence_hashes": {
+    "reports/matrix.json": "d4a753bea31338f98a1ac0bcfc88050fa76ddab750d5d7b2cae3b3fd14cdb4f4",
+    "reports/known-bugs.json": "78aa34ede9d05abcaff67fad89b42c0c2617b317f15e9f26114e2e09d75dd44c",
+    "reports/matrix.csv": "246355d9802d8c8d9e235cfd01ffdbb8990dc49fe6ff35dffc325be5d5ed2254",
+    "reports/known-bugs.csv": "db3a1399d29c17c155b15f4a10fc34c3e229403b9c2497610da6c4319ce21a55"
+  },
+  "evidence": {
+    "matrix": {
+      "path": "reports/matrix.json",
+      "sha256": "d4a753bea31338f98a1ac0bcfc88050fa76ddab750d5d7b2cae3b3fd14cdb4f4",
+      "run_status": "completed",
+      "rows": 150
+    },
+    "known_bugs": {
+      "path": "reports/known-bugs.json",
+      "sha256": "78aa34ede9d05abcaff67fad89b42c0c2617b317f15e9f26114e2e09d75dd44c",
+      "run_status": "completed",
+      "rows": 2
+    }
+  },
+  "criteria": [
+    {
+      "id": "standard_cases",
+      "description": "Completed standard-release matrix cases with zero harness errors.",
+      "threshold": 150,
+      "observed": 150,
+      "passed": true,
+      "details": {
+        "run_status": "completed",
+        "cases_by_status": {
+          "matched": 147,
+          "violation": 3
+        },
+        "cases_by_classification": {
+          "conformant": 112,
+          "documented_behavior": 28,
+          "documented_gap": 7,
+          "violation": 3
+        },
+        "error_rows": 0
+      }
+    },
+    {
+      "id": "manager_coverage",
+      "description": "Minimum cases per required manager (npm, pnpm, yarn, bun, uv, pip) in the completed matrix.",
+      "threshold": 25,
+      "observed": 25,
+      "passed": true,
+      "details": {
+        "required_managers": [
+          "npm",
+          "pnpm",
+          "yarn",
+          "bun",
+          "uv",
+          "pip"
+        ],
+        "cases_per_manager": {
+          "npm": 25,
+          "pnpm": 25,
+          "yarn": 25,
+          "bun": 25,
+          "uv": 25,
+          "pip": 25
+        }
+      }
+    },
+    {
+      "id": "undocumented_violation_behaviors",
+      "description": "Distinct undocumented current violation behaviors from matrix violation rows grouped by manager+dimension; must span at least two managers and two cases.",
+      "threshold": 2,
+      "observed": 2,
+      "passed": true,
+      "details": {
+        "behavior_keys": [
+          "bun:exec",
+          "npm:metadata"
+        ],
+        "managers": [
+          "bun",
+          "npm"
+        ],
+        "managers_count": 2,
+        "case_ids": [
+          "bun-16-bunx-local-config",
+          "npm-09-missing-time",
+          "npm-10-partial-time"
+        ],
+        "case_count": 3
+      }
+    },
+    {
+      "id": "historical_known_bugs_reproduced",
+      "description": "Distinct historical known-bug reproductions in the separate known-bugs profile with known_bug status/classification and historical flag.",
+      "threshold": 2,
+      "observed": 2,
+      "passed": true,
+      "details": {
+        "case_ids": [
+          "known-bun-1.3.14-bunx-flag",
+          "known-pnpm-10.17.0-workspace"
+        ],
+        "issue_urls": [
+          "https://github.com/oven-sh/bun/issues/30748",
+          "https://github.com/pnpm/pnpm/issues/10008"
+        ],
+        "managers": [
+          "bun",
+          "pnpm"
+        ],
+        "reproduced_rows": 2
+      }
+    }
+  ],
+  "kills": [
+    {
+      "id": "evidence_integrity",
+      "description": "Required evidence is missing/unparseable, a run is not completed, a row has a harness error or malformed state, or a recorded summary disagrees with its rows.",
+      "observed": 0,
+      "triggered": false,
+      "details": []
+    },
+    {
+      "id": "matrix_case_shortfall",
+      "description": "Fewer than 150 standard cases or fewer than 25 cases for any required manager.",
+      "observed": 150,
+      "triggered": false,
+      "details": {
+        "total": 150,
+        "min_cases_per_manager": 25,
+        "cases_per_manager": {
+          "npm": 25,
+          "pnpm": 25,
+          "yarn": 25,
+          "bun": 25,
+          "uv": 25,
+          "pip": 25
+        }
+      }
+    },
+    {
+      "id": "violation_shortfall",
+      "description": "Fewer than 2 distinct undocumented violation behaviors across at least 2 managers/cases.",
+      "observed": 2,
+      "triggered": false,
+      "details": {
+        "behavior_keys": [
+          "bun:exec",
+          "npm:metadata"
+        ],
+        "managers": [
+          "bun",
+          "npm"
+        ],
+        "case_ids": [
+          "bun-16-bunx-local-config",
+          "npm-09-missing-time",
+          "npm-10-partial-time"
+        ]
+      }
+    },
+    {
+      "id": "known_bug_shortfall",
+      "description": "Fewer than 2 distinct historical known-bug reproductions.",
+      "observed": 2,
+      "triggered": false,
+      "details": {
+        "issue_urls": [
+          "https://github.com/oven-sh/bun/issues/30748",
+          "https://github.com/pnpm/pnpm/issues/10008"
+        ],
+        "case_ids": [
+          "known-bun-1.3.14-bunx-flag",
+          "known-pnpm-10.17.0-workspace"
+        ]
+      }
+    }
+  ],
+  "flags": {
+    "all_success_passed": true,
+    "kill_triggered": false,
+    "gate_passed": true,
+    "fail_closed": true
+  },
+  "all_success_passed": true,
+  "kill_triggered": false,
+  "gate_passed": true,
+  "fail_closed": true
+}

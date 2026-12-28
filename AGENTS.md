@@ -19,6 +19,11 @@ Public repo: `openbenchwork/cooldown-proof` (Apache-2.0).
   **unexpected violation**. Do not claim a violation without checking the manager's docs
   and reproducing it.
 - No automatic upstream issue/PR filing. Reports go in `reports/` for human review.
+- Gate: `GATE.md` pre-registers local success/kill criteria (external maintainer
+  confirmation/adoption excluded). `experiments/check_gate.py` recomputes all values from
+  checked-in `reports/matrix.json` and `reports/known-bugs.json` rows, writes
+  `reports/gate.json`, and fails closed; never hardcode gate outcomes. Keep `gate.json`
+  fresh (`--check` runs in CI).
 - Keep tests low-priority: one container at a time, 2 CPU cores, 2 GB memory, bounded
   tmpfs; never exceed OAMD's headroom.
 - No secrets. Local registries bind only to loopback; Docker uses `--network host` only
@@ -38,6 +43,8 @@ uv sync --extra dev
 uv run ruff check .
 uv run pytest -q -m "not docker"
 uv run pytest -q
+python experiments/check_gate.py
+python experiments/check_gate.py --check
 
 docker build -t cooldown-proof-node:dev -f docker/node.Dockerfile .
 docker build -t cooldown-proof-python:dev -f docker/python.Dockerfile .
@@ -63,5 +70,8 @@ uv run cooldown-proof run --db artifacts/known-bugs.sqlite --include-known-bugs 
 - `src/cooldown_proof/reporting.py` — JSON/CSV/Markdown reports
 - `src/cooldown_proof/cli.py` — harness CLI (`list`, `run`, `report`)
 - `docker/` — pinned images and historical pnpm 10 repro image
-- `reports/` — checked-in matrix, known-bug, and findings artifacts
+- `GATE.md` — pre-registered local success/kill criteria
+- `experiments/check_gate.py` — gate recomputation/freshness script
+- `tests/test_gate.py` — gate pass/fail/fail-closed/freshness tests
+- `reports/` — checked-in matrix, known-bug, findings, and gate artifacts
 - `docs/methodology.md` — oracle, fixtures, isolation, and limitations

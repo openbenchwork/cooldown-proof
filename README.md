@@ -32,6 +32,15 @@ Every finding, including per-case expected/actual evidence, is in [reports/findi
 
 No upstream issue or PR is filed automatically. Findings are written for human review; maintainer confirmation is not claimed.
 
+## Gate
+
+The project is retroactively gated under the workspace gate protocol: only local, measurable success and kill criteria are used, and external maintainer confirmation/adoption is excluded as a post-release concern.
+
+- Pre-registered criteria and kill criteria: [GATE.md](GATE.md)
+- Automated check: `python experiments/check_gate.py` recomputes every criterion from the checked-in `reports/matrix.json` and `reports/known-bugs.json` rows, hashes the evidence artifacts, and writes [reports/gate.json](reports/gate.json). It exits non-zero on failure and fails closed on missing or corrupt evidence.
+- Freshness check: `python experiments/check_gate.py --check` runs in CI.
+- Current result: **pass** — 150 cases (25 per manager), 2 distinct undocumented violation behaviors across 3 cases/2 managers, and 2 historical known-bug reproductions; see `reports/gate.json` for the recomputed values and hashes.
+
 ## What is tested
 
 Each manager has **25 deterministic cases** covering:
@@ -98,6 +107,8 @@ uv run cooldown-proof report --db artifacts/cooldown-proof.sqlite \
   --json-out reports/matrix.json --csv-out reports/matrix.csv --md-out reports/matrix.md
 uv run pytest -q -m "not docker"   # unit tests only
 uv run pytest -q                  # unit + Docker smoke/known-bug tests
+python experiments/check_gate.py  # recompute gate and write reports/gate.json
+python experiments/check_gate.py --check  # CI freshness check
 ```
 
 ## Case matrix
@@ -150,10 +161,13 @@ docker/
   node.Dockerfile     Node 24 + npm 12.2.3 + pnpm 12.31.0 + Yarn 4.19.0
   python.Dockerfile   Python 3.12 + pip 26.3.1 + uv 0.14.0
   node-pnpm10.Dockerfile  historical pnpm 10.17.0 image for bug repro
+experiments/
+  check_gate.py       recomputes local gate criteria/kills and writes reports/gate.json
 tests/
   test_registry.py, test_npm_runner.py, test_scenarios.py,
-  test_harness_unit.py, test_docker_matrix.py
-reports/              checked-in matrix and findings artifacts
+  test_harness_unit.py, test_docker_matrix.py, test_gate.py
+GATE.md               pre-registered local success/kill criteria
+reports/              checked-in matrix, findings, known-bugs, and gate artifacts
 docs/methodology.md    case design, oracle, and classification rules
 ```
 

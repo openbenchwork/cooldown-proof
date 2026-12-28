@@ -1,8 +1,8 @@
 # Changelog
 
-## [0.1.0] - 2026-12-27
+## [0.1.0] - 2026-12-28
 
-Initial public release candidate.
+Initial public release candidate; evidence snapshot dated 2026-12-27.
 
 ### Added
 
@@ -31,6 +31,13 @@ Initial public release candidate.
   - oven-sh/bun#30748 on Bun 1.3.14 (`bunx` ignored `--minimum-release-age`).
   - pnpm/pnpm#10008 on pnpm 10.17.0 (workspace `shared-workspace-lockfile=false` ignored `minimumReleaseAge`).
 - Documented gaps recorded for lockfile pins in npm, Yarn, Bun, and `uv sync --frozen`; pnpm rejects violating lockfile pins.
+
+### Retroactive gate (2026-12-28)
+
+- Added `GATE.md` pre-registering local success/kill criteria; external maintainer confirmation and adoption are excluded per the retroactive gate protocol.
+- Added `experiments/check_gate.py`, which recomputes criteria/kills from the checked-in `reports/matrix.json` and `reports/known-bugs.json` rows, records SHA-256 evidence hashes, writes `reports/gate.json`, supports `--check` freshness validation, and fails closed on missing/corrupt evidence.
+- Added `tests/test_gate.py` covering gate pass, threshold recomputation, fail-closed evidence handling, and CLI freshness; CI now runs the gate freshness check and tests.
+- Gate result: passed — 150 cases (25 per manager), 2 distinct undocumented violation behaviors across 3 cases/2 managers, 2 historical known-bug reproductions.
 
 ### Notes
 
